@@ -2,7 +2,7 @@
 
 # Web Mario 64
 
-**Version 1.1.3** · Super Mario 64 for LG webOS TVs, built from
+**Version 1.2.0** · Super Mario 64 for LG webOS TVs, built from
 [Ghostship](https://github.com/HarbourMasters/Ghostship), HarbourMasters' PC port of the Super Mario 64
 decompilation, as a **native** app (SDL2, OpenGL ES 3), with a few TV-friendly extras:
 
@@ -45,6 +45,16 @@ These show the app's own screens; none of them contain game graphics.
 
 Download the `.ipk` from the [releases](https://github.com/pustal/Web-Mario-64/releases) and install it
 with the Homebrew Channel or `ares-install`. Start **Web Mario 64** on the TV.
+
+### From 1.1.3 or earlier: a new app ID
+
+Since 1.2.0 the app's ID is `io.github.pustal.webmario64` (it was `org.webmario64.app`), as the webOS Homebrew Channel asks for IDs under a domain the author owns. The TV treats it as a new app, installed next to the old one. On its first start the new app moves the old one's data folder (game files, saves, settings) into its own when the TV lets it see that folder; otherwise upload the files again from the transfer page, or on a rooted TV move them yourself:
+
+```sh
+mv /media/developer/apps/usr/palm/applications/org.webmario64.app/data /media/developer/apps/usr/palm/applications/io.github.pustal.webmario64/
+```
+
+(before the new app's first start). Files on USB drives are found as before. Then remove the old app.
 
 ## First start
 
@@ -94,7 +104,10 @@ PIN shown on the TV. It shows:
   **Make the archive again**.
 - **Mods**: upload `.o2r`/`.otr` mods (up to 4 GB each, the largest file a FAT32 drive holds) to the TV or a
   USB drive, move or remove them. Ghostship loads them
-  at start-up; turn them on and off in its menu (Game settings, Mods).
+  at start-up; turn them on and off in its menu (Game settings, Mods). Texture packs made for Ghostship (such as
+  SM64 Reloaded) keep their textures under `alt/`: turn on **Use Alternate Assets** (Game settings, Enhancements,
+  Graphics, under the Mods heading) to see them. Packs without a manifest (most texture packs) are loaded but not listed in the Mods menu;
+  the game's log on the transfer page shows them as "Adding Archive …".
 - **Saves**: the save files, **Download backup** (a small zip file with the saves and the settings) and
   **Restore a backup**.
 - **Root and USB**: root access and each drive's space and contents.
@@ -155,7 +168,7 @@ npm install -g @webos-tools/cli                                # ares-package
 scripts/build-webos.sh
 ```
 
-The result is `dist/org.webmario64.app_<version>_arm.ipk`, with `dist/org.webmario64.app.manifest.json`
+The result is `dist/io.github.pustal.webmario64_<version>_arm.ipk`, with `dist/io.github.pustal.webmario64.manifest.json`
 for the Homebrew Channel. No ROM is needed to build.
 
 Without the webOS toolchain, `cmake -B build -G Ninja && cmake --build build` builds the same app for

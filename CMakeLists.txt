@@ -19,12 +19,12 @@
 # (SDL2 and OpenGL from the system), used to try the port layer under Xvfb.
 
 cmake_minimum_required(VERSION 3.24)
-project(WebMario64 VERSION 1.1.3 LANGUAGES C CXX)
+project(WebMario64 VERSION 1.2.0 LANGUAGES C CXX)
 
 set(WM64_ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
 list(APPEND CMAKE_MODULE_PATH "${WM64_ROOT}/cmake")
 
-set(WM64_APP_ID "org.webmario64.app" CACHE STRING "webOS application id")
+set(WM64_APP_ID "io.github.pustal.webmario64" CACHE STRING "webOS application id")
 set(WM64_PROJECT_URL "https://github.com/pustal/Web-Mario-64/" CACHE STRING "Shown in the menu and on the transfer page")
 
 execute_process(COMMAND "${CMAKE_C_COMPILER}" -dumpmachine

@@ -14,7 +14,7 @@
 #     (Torch, which packs Ghostship's own assets, runs on the build machine)
 #
 # Usage: scripts/build-webos.sh [extra cmake args...]
-# Output: dist/org.webmario64.app_<version>_arm.ipk (+ the Homebrew Channel manifest)
+# Output: dist/io.github.pustal.webmario64_<version>_arm.ipk (+ the Homebrew Channel manifest)
 
 set -euo pipefail
 
